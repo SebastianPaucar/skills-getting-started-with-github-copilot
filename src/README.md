@@ -6,31 +6,43 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- Unregister from activities
 
 ## Getting Started
 
-1. Install the dependencies:
+From the repository root, install the dependencies:
 
-   ```
-   pip install fastapi uvicorn
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-2. Run the application:
+Run the application:
 
-   ```
-   python app.py
-   ```
+```bash
+python -m uvicorn src.app:app --reload
+```
 
-3. Open your browser and go to:
-   - API documentation: http://localhost:8000/docs
-   - Alternative documentation: http://localhost:8000/redoc
+Open your browser and go to:
+
+- API documentation: http://localhost:8000/docs
+- Alternative documentation: http://localhost:8000/redoc
 
 ## API Endpoints
 
-| Method | Endpoint                                                          | Description                                                         |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| Method | Endpoint                                                          | Description                       |
+| ------ | ----------------------------------------------------------------- | --------------------------------- |
+| GET    | `/activities`                                                     | Get all available activities      |
+| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity           |
+| DELETE | `/activities/{activity_name}/signup?email=student@mergington.edu` | Unregister from an activity       |
+
+## Running Tests
+
+From the repository root, install dependencies and run the backend tests:
+
+```bash
+pip install -r requirements.txt
+python -m pytest
+```
 
 ## Data Model
 
